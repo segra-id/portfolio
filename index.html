@@ -1,937 +1,1731 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SEGRA — PT Sinergi Garda Nusantara | IT SOLUTIONS</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <!-- Tailwind Config for Custom Colors & Animations -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        segra: {
-                            navy: '#06142e',
-                            deep: '#0a1f44',
-                            blue: '#0056d2',
-                            cyan: '#00b4d8',
-                            glow: '#38bdf8',
-                            ice: '#f0f7ff',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'dash': 'dash 20s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        dash: {
-                            to: { strokeDashoffset: '-1000' }
-                        }
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              segra: {
+                navy: "#06142e",
+                deep: "#0a1f44",
+                blue: "#0056d2",
+                cyan: "#00b4d8",
+                glow: "#38bdf8",
+                ice: "#f0f7ff",
+              },
+            },
+            animation: {
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              float: "float 6s ease-in-out infinite",
+              dash: "dash 20s linear infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              dash: {
+                to: { strokeDashoffset: "-1000" },
+              },
+            },
+          },
+        },
+      };
     </script>
-    <style>
-        /* Custom Utility Styles */
-        body {
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0, 86, 210, 0.08);
-        }
-        .glass-dark {
-            background: rgba(10, 31, 68, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-        }
-        .glow-card {
-            box-shadow: 0 10px 40px -10px rgba(0, 180, 216, 0.25);
-        }
-        .hero-bg {
-            background: radial-gradient(circle at 80% 30%, rgba(0, 180, 216, 0.15) 0%, rgba(0, 86, 210, 0.06) 40%, rgba(255, 255, 255, 1) 80%);
-        }
-        .tech-grid {
-            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-        .svg-flow-line {
-            stroke-dasharray: 8 8;
-            animation: dash 12s linear infinite;
-        }
-    </style>
-</head>
-<body class="bg-white text-slate-800 antialiased selection:bg-segra-cyan selection:text-white">
-
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body
+    class="bg-white text-slate-800 antialiased selection:bg-segra-cyan selection:text-white"
+  >
     <!-- 1. Navigation Bar -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- SEGRA Logo Mark -->
-                <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                    <!-- Custom Stylish S Ribbon SVG -->
-                    <svg class="w-10 h-10 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="segraBlue" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#00b4d8"/>
-                                <stop offset="0.5" stop-color="#0056d2"/>
-                                <stop offset="1" stop-color="#06142e"/>
-                            </linearGradient>
-                            <linearGradient id="segraSilver" x1="0" y1="20" x2="64" y2="44" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#e2e8f0"/>
-                                <stop offset="0.5" stop-color="#94a3b8"/>
-                                <stop offset="1" stop-color="#cbd5e1"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M12 18L44 6L52 16L20 28L12 18Z" fill="url(#segraBlue)"/>
-                        <path d="M12 22L52 38L44 48L12 34V22Z" fill="url(#segraSilver)"/>
-                        <path d="M52 42L20 58L12 48L44 34L52 42Z" fill="url(#segraBlue)"/>
-                        <!-- Digital pixels -->
-                        <rect x="48" y="10" width="5" height="5" rx="1" fill="#00b4d8"/>
-                        <rect x="42" y="15" width="4" height="4" rx="1" fill="#0056d2"/>
-                        <rect x="49" y="19" width="4" height="4" rx="1" fill="#06142e"/>
-                    </svg>
-                    <div class="flex flex-col">
-                        <span class="text-2xl font-black tracking-tight leading-none bg-gradient-to-r from-segra-navy via-segra-blue to-segra-cyan bg-clip-text text-transparent">SEGRA</span>
-                        <span class="text-[9px] font-bold tracking-[0.2em] text-slate-500 uppercase mt-0.5">IT SOLUTIONS</span>
-                    </div>
-                </a>
+    <header
+      class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- SEGRA Logo Mark -->
+          <a
+            href="#"
+            class="flex items-center gap-3 group focus:outline-none"
+            aria-label="SEGRA — IT Solutions"
+          >
+            <img
+              src="assets/images/logo-main.png"
+              alt="SEGRA — PT Sinergi Garda Nusantara, IT Solutions"
+              class="brand-logo transition-transform duration-300 group-hover:scale-105"
+            />
+          </a>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-8">
-                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors">About</a>
-                    <a href="#capabilities" class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors">Capabilities</a>
-                    <a href="#vision-mission" class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors">Vision & Mission</a>
-                    <a href="#solutions" class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors">Solutions</a>
-                    <a href="#leadership" class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors">Leadership</a>
-                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors">Contact</a>
-                </nav>
+          <!-- Desktop Navigation Links -->
+          <nav class="hidden lg:flex items-center gap-8">
+            <a
+              href="#about"
+              class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors"
+              >About</a
+            >
+            <a
+              href="#capabilities"
+              class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors"
+              >Capabilities</a
+            >
+            <a
+              href="#vision-mission"
+              class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors"
+              >Vision & Mission</a
+            >
+            <a
+              href="#solutions"
+              class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors"
+              >Solutions</a
+            >
+            <a
+              href="#leadership"
+              class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors"
+              >Leadership</a
+            >
+            <a
+              href="#contact"
+              class="text-sm font-medium text-slate-600 hover:text-segra-blue transition-colors"
+              >Contact</a
+            >
+          </nav>
 
-                <!-- CTA Button & Mobile Toggle -->
-                <div class="flex items-center gap-4">
-                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-segra-blue to-segra-cyan rounded-full shadow-lg shadow-segra-blue/25 hover:shadow-segra-cyan/40 hover:-translate-y-0.5 transition-all duration-300">
+          <!-- CTA Button & Mobile Toggle -->
+          <div class="flex items-center gap-4">
+            <!-- <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-segra-blue to-segra-cyan rounded-full shadow-lg shadow-segra-blue/25 hover:shadow-segra-cyan/40 hover:-translate-y-0.5 transition-all duration-300">
                         Schedule a Consultation
-                    </a>
-                    <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+                    </a> -->
+            <button
+              id="mobile-menu-btn"
+              aria-label="Menu"
+              class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
+      </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
-            <a href="#about" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue">About</a>
-            <a href="#capabilities" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue">Capabilities</a>
-            <a href="#vision-mission" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue">Vision & Mission</a>
-            <a href="#solutions" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue">Solutions</a>
-            <a href="#leadership" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue">Leadership</a>
-            <a href="#contact" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue">Contact</a>
-            <div class="pt-2">
-                <a href="#contact" class="block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-segra-blue to-segra-cyan rounded-xl shadow-md">
-                    Schedule a Consultation
-                </a>
-            </div>
+      <!-- Mobile Menu Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl"
+      >
+        <a
+          href="#about"
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue"
+          >About</a
+        >
+        <a
+          href="#capabilities"
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue"
+          >Capabilities</a
+        >
+        <a
+          href="#vision-mission"
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue"
+          >Vision & Mission</a
+        >
+        <a
+          href="#solutions"
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue"
+          >Solutions</a
+        >
+        <a
+          href="#leadership"
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue"
+          >Leadership</a
+        >
+        <a
+          href="#contact"
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-segra-ice hover:text-segra-blue"
+          >Contact</a
+        >
+        <div class="pt-2">
+          <a
+            href="#contact"
+            class="block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-segra-blue to-segra-cyan rounded-xl shadow-md"
+          >
+            Schedule a Consultation
+          </a>
         </div>
+      </div>
     </header>
 
     <!-- 2. Hero Section -->
-    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-bg overflow-hidden">
-        <!-- Decorative Ambient Glows -->
-        <div class="absolute top-20 right-0 w-96 h-96 bg-segra-cyan/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
-        <div class="absolute bottom-0 left-10 w-72 h-72 bg-segra-blue/10 rounded-full blur-3xl -z-10"></div>
+    <section
+      class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-bg overflow-hidden"
+    >
+      <!-- Decorative Ambient Glows -->
+      <div
+        class="absolute top-20 right-0 w-96 h-96 bg-segra-cyan/20 rounded-full blur-3xl -z-10 animate-pulse-slow"
+      ></div>
+      <div
+        class="absolute bottom-0 left-10 w-72 h-72 bg-segra-blue/10 rounded-full blur-3xl -z-10"
+      ></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Copy -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-segra-ice border border-segra-blue/15 text-segra-blue text-xs font-bold tracking-wider uppercase">
-                        <span class="w-2 h-2 rounded-full bg-segra-cyan animate-ping"></span>
-                        COMPANY PROFILE • segra.id
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-segra-navy leading-[1.12] tracking-tight">
-                        Integrated Technology, <span class="bg-gradient-to-r from-segra-blue to-segra-cyan bg-clip-text text-transparent">Meaningful Solutions.</span>
-                    </h1>
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                        PT Sinergi Garda Nusantara (SEGRA) develops and integrates digital solutions—software, Edge AI, IoT, and enterprise systems—connecting applications, data, devices, and workflows.
-                    </p>
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#solutions" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-segra-navy via-segra-blue to-segra-cyan rounded-2xl shadow-xl shadow-segra-blue/25 hover:shadow-segra-cyan/40 hover:-translate-y-0.5 transition-all duration-300">
-                            Explore Solutions
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                        </a>
-                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-segra-navy bg-white border border-slate-200 rounded-2xl hover:border-segra-blue/40 hover:bg-segra-ice transition-all duration-300">
-                            Get in Touch
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Interactive Tech Visual Diagram -->
-                <div class="lg:col-span-6">
-                    <div class="relative bg-gradient-to-br from-segra-navy via-segra-deep to-[#0c2b5e] rounded-3xl p-6 sm:p-8 shadow-2xl border border-segra-glow/30 overflow-hidden animate-float">
-                        <!-- Subtle Grid -->
-                        <div class="absolute inset-0 tech-grid opacity-40"></div>
-                        <div class="relative z-10 flex flex-col gap-6">
-                            <!-- Top Status Bar -->
-                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
-                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                                </div>
-                                <span class="text-[11px] font-mono text-segra-glow uppercase tracking-widest">SEGRA ECOSYSTEM ENGINE</span>
-                            </div>
-
-                            <!-- Interactive Nodes Diagram -->
-                            <div class="grid grid-cols-3 gap-3 sm:gap-4 items-center">
-                                <!-- Left Inputs -->
-                                <div class="space-y-3">
-                                    <div class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors">
-                                        <div class="w-8 h-8 rounded-xl bg-segra-cyan/20 flex items-center justify-center text-segra-glow mb-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                                        </div>
-                                        <p class="text-xs font-semibold text-white">Video Analytics</p>
-                                        <p class="text-[10px] text-slate-400">Real-time Feed</p>
-                                    </div>
-                                    <div class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors">
-                                        <div class="w-8 h-8 rounded-xl bg-segra-blue/30 flex items-center justify-center text-sky-300 mb-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-                                        </div>
-                                        <p class="text-xs font-semibold text-white">IoT Sensors</p>
-                                        <p class="text-[10px] text-slate-400">Telemetry Data</p>
-                                    </div>
-                                </div>
-
-                                <!-- Center Core: Edge AI Engine -->
-                                <div class="flex flex-col items-center justify-center">
-                                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan p-[2px] shadow-[0_0_35px_rgba(0,180,216,0.5)]">
-                                        <div class="w-full h-full rounded-full bg-segra-navy flex flex-col items-center justify-center text-center p-2">
-                                            <svg class="w-8 h-8 text-segra-glow mb-1 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                            </svg>
-                                            <span class="text-xs font-bold text-white leading-tight">Edge AI</span>
-                                            <span class="text-[9px] text-segra-glow uppercase">Engine</span>
-                                        </div>
-                                    </div>
-                                    <div class="mt-3 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-semibold text-emerald-300">
-                                        ● Connected
-                                    </div>
-                                </div>
-
-                                <!-- Right Outputs -->
-                                <div class="space-y-3">
-                                    <div class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors">
-                                        <div class="w-8 h-8 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-300 mb-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                        </div>
-                                        <p class="text-xs font-semibold text-white">Command Center</p>
-                                        <p class="text-[10px] text-slate-400">sevaISCC</p>
-                                    </div>
-                                    <div class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors">
-                                        <div class="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-300 mb-2">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                                        </div>
-                                        <p class="text-xs font-semibold text-white">Cloud & ERP</p>
-                                        <p class="text-[10px] text-slate-400">sevaNEXUS</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Bottom Metrics Bar -->
-                            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-center">
-                                <div>
-                                    <p class="text-lg font-bold text-white">Low</p>
-                                    <p class="text-[10px] text-slate-400">Edge Latency</p>
-                                </div>
-                                <div>
-                                    <p class="text-lg font-bold text-segra-glow">Modular</p>
-                                    <p class="text-[10px] text-slate-400">Architecture</p>
-                                </div>
-                                <div>
-                                    <p class="text-lg font-bold text-emerald-400">Ready</p>
-                                    <p class="text-[10px] text-slate-400">White Label</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div
+              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-segra-ice border border-segra-blue/15 text-segra-blue text-xs font-bold tracking-wider uppercase"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-segra-cyan animate-ping"
+              ></span>
+              COMPANY PROFILE • segra.id
             </div>
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-segra-navy leading-[1.12] tracking-tight"
+            >
+              Integrated Technology,
+              <span
+                class="bg-gradient-to-r from-segra-blue to-segra-cyan bg-clip-text text-transparent"
+                >Meaningful Solutions.</span
+              >
+            </h1>
+            <p
+              class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
+            >
+              PT Sinergi Garda Nusantara (SEGRA) develops and integrates digital
+              solutions—software, Edge AI, IoT, and enterprise
+              systems—connecting applications, data, devices, and workflows.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#solutions"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-segra-navy via-segra-blue to-segra-cyan rounded-2xl shadow-xl shadow-segra-blue/25 hover:shadow-segra-cyan/40 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                Explore Solutions
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-segra-navy bg-white border border-slate-200 rounded-2xl hover:border-segra-blue/40 hover:bg-segra-ice transition-all duration-300"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Tech Visual Diagram -->
+          <div class="lg:col-span-6">
+            <div
+              class="relative bg-gradient-to-br from-segra-navy via-segra-deep to-[#0c2b5e] rounded-3xl p-6 sm:p-8 shadow-2xl border border-segra-glow/30 overflow-hidden animate-float"
+            >
+              <!-- Subtle Grid -->
+              <div class="absolute inset-0 tech-grid opacity-40"></div>
+              <div class="relative z-10 flex flex-col gap-6">
+                <!-- Top Status Bar -->
+                <div
+                  class="flex items-center justify-between border-b border-white/10 pb-4"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <span
+                    class="text-[11px] font-mono text-segra-glow uppercase tracking-widest"
+                    >SEGRA ECOSYSTEM ENGINE</span
+                  >
+                </div>
+
+                <!-- Interactive Nodes Diagram -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 items-center">
+                  <!-- Left Inputs -->
+                  <div class="space-y-3">
+                    <div
+                      class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors"
+                    >
+                      <div
+                        class="w-8 h-8 rounded-xl bg-segra-cyan/20 flex items-center justify-center text-segra-glow mb-2"
+                      >
+                        <svg
+                          class="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-xs font-semibold text-white">
+                        Video Analytics
+                      </p>
+                      <p class="text-[10px] text-slate-400">Real-time Feed</p>
+                    </div>
+                    <div
+                      class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors"
+                    >
+                      <div
+                        class="w-8 h-8 rounded-xl bg-segra-blue/30 flex items-center justify-center text-sky-300 mb-2"
+                      >
+                        <svg
+                          class="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-xs font-semibold text-white">
+                        IoT Sensors
+                      </p>
+                      <p class="text-[10px] text-slate-400">Telemetry Data</p>
+                    </div>
+                  </div>
+
+                  <!-- Center Core: Edge AI Engine -->
+                  <div class="flex flex-col items-center justify-center">
+                    <div
+                      class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan p-[2px] shadow-[0_0_35px_rgba(0,180,216,0.5)]"
+                    >
+                      <div
+                        class="w-full h-full rounded-full bg-segra-navy flex flex-col items-center justify-center text-center p-2"
+                      >
+                        <svg
+                          class="w-8 h-8 text-segra-glow mb-1 animate-pulse"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"
+                          />
+                        </svg>
+                        <span class="text-xs font-bold text-white leading-tight"
+                          >Edge AI</span
+                        >
+                        <span class="text-[9px] text-segra-glow uppercase"
+                          >Engine</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="mt-3 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-semibold text-emerald-300"
+                    >
+                      ● Connected
+                    </div>
+                  </div>
+
+                  <!-- Right Outputs -->
+                  <div class="space-y-3">
+                    <div
+                      class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors"
+                    >
+                      <div
+                        class="w-8 h-8 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-300 mb-2"
+                      >
+                        <svg
+                          class="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-xs font-semibold text-white">
+                        Command Center
+                      </p>
+                      <p class="text-[10px] text-slate-400">sevaISCC</p>
+                    </div>
+                    <div
+                      class="p-3 rounded-2xl bg-white/5 border border-segra-glow/20 backdrop-blur-md hover:border-segra-cyan transition-colors"
+                    >
+                      <div
+                        class="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-300 mb-2"
+                      >
+                        <svg
+                          class="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-xs font-semibold text-white">
+                        Cloud & ERP
+                      </p>
+                      <p class="text-[10px] text-slate-400">sevaNEXUS</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Metrics Bar -->
+                <div
+                  class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-center"
+                >
+                  <div>
+                    <p class="text-lg font-bold text-white">Low</p>
+                    <p class="text-[10px] text-slate-400">Edge Latency</p>
+                  </div>
+                  <div>
+                    <p class="text-lg font-bold text-segra-glow">Modular</p>
+                    <p class="text-[10px] text-slate-400">Architecture</p>
+                  </div>
+                  <div>
+                    <p class="text-lg font-bold text-emerald-400">Ready</p>
+                    <p class="text-[10px] text-slate-400">White Label</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- 3. About SEGRA Section -->
     <section id="about" class="py-20 bg-slate-50 border-y border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-5">
-                <span class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase">ABOUT SEGRA</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-segra-navy tracking-tight">
-                    Your Technology Partner for Digital Transformation
-                </h2>
-                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-                    <strong>PT Sinergi Garda Nusantara (SEGRA)</strong> is a national private limited company domiciled in <strong>South Jakarta</strong>, focused on designing, integrating, and customizing digital solutions for business and operational needs—spanning software development, Edge AI, IoT, enterprise systems, and IT maintenance services.
-                </p>
-            </div>
-
-            <!-- Highlight Strip -->
-            <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-segra-ice text-segra-blue flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    </div>
-                    <div>
-                        <p class="text-sm font-bold text-segra-navy">Edge AI</p>
-                        <p class="text-xs text-slate-500">Smart Analytics</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-segra-ice text-segra-cyan flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
-                    </div>
-                    <div>
-                        <p class="text-sm font-bold text-segra-navy">IoT Integration</p>
-                        <p class="text-xs text-slate-500">Device Connectivity</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-segra-ice text-segra-blue flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-                    </div>
-                    <div>
-                        <p class="text-sm font-bold text-segra-navy">White Label</p>
-                        <p class="text-xs text-slate-500">Custom Branding</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-segra-ice text-segra-cyan flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                    </div>
-                    <div>
-                        <p class="text-sm font-bold text-segra-navy">Modular ERP</p>
-                        <p class="text-xs text-slate-500">Business Scalability</p>
-                    </div>
-                </div>
-            </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-5">
+          <span
+            class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase"
+            >ABOUT SEGRA</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-segra-navy tracking-tight"
+          >
+            Your Technology Partner for Digital Transformation
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <strong>PT Sinergi Garda Nusantara (SEGRA)</strong> is a national
+            private limited company domiciled in <strong>South Jakarta</strong>,
+            focused on designing, integrating, and customizing digital solutions
+            for business and operational needs—spanning software development,
+            Edge AI, IoT, enterprise systems, and IT maintenance services.
+          </p>
         </div>
+
+        <!-- Highlight Strip -->
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-segra-ice text-segra-blue flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-segra-navy">Edge AI</p>
+              <p class="text-xs text-slate-500">Smart Analytics</p>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-segra-ice text-segra-cyan flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-segra-navy">IoT Integration</p>
+              <p class="text-xs text-slate-500">Device Connectivity</p>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-segra-ice text-segra-blue flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-segra-navy">White Label</p>
+              <p class="text-xs text-slate-500">Custom Branding</p>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4 hover:border-segra-cyan/50 transition-all"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-segra-ice text-segra-cyan flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-segra-navy">Modular ERP</p>
+              <p class="text-xs text-slate-500">Business Scalability</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 4. Capabilities (4 Pillars Grid) -->
     <section id="capabilities" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
-                <div>
-                    <span class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase">CORE SERVICES</span>
-                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-segra-navy tracking-tight">
-                        Capabilities
-                    </h2>
-                </div>
-                <p class="text-slate-600 max-w-md text-sm sm:text-base">
-                    Designing, integrating, and customizing digital solutions for your business and operational needs.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Pillar 1 -->
-                <div class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-cyan/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-1.5 rounded-full bg-segra-cyan mb-6"></div>
-                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-cyan mb-5 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
-                        Software Development
-                    </h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Software publishing, custom programming, and development of core artificial intelligence components.
-                    </p>
-                </div>
-
-                <!-- Pillar 2 -->
-                <div class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-blue/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-1.5 rounded-full bg-segra-blue mb-6"></div>
-                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-blue mb-5 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
-                        Edge AI & IoT Integration
-                    </h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Edge AI solutions plus custom consulting and architecture design for Internet of Things systems.
-                    </p>
-                </div>
-
-                <!-- Pillar 3 -->
-                <div class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-cyan/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-1.5 rounded-full bg-segra-cyan mb-6"></div>
-                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-cyan mb-5 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
-                        Business & Operational Solutions
-                    </h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Modular ERP, video monitoring, CRM, inventory, finance, HRIS, and area security patrol systems.
-                    </p>
-                </div>
-
-                <!-- Pillar 4 -->
-                <div class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-blue/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div class="w-12 h-1.5 rounded-full bg-segra-blue mb-6"></div>
-                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-blue mb-5 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
-                        IT Services & Support
-                    </h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Comprehensive IT and computer services, including ongoing technical support and hardware maintenance.
-                    </p>
-                </div>
-            </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14"
+        >
+          <div>
+            <span
+              class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase"
+              >CORE SERVICES</span
+            >
+            <h2
+              class="mt-2 text-3xl sm:text-4xl font-extrabold text-segra-navy tracking-tight"
+            >
+              Capabilities
+            </h2>
+          </div>
+          <p class="text-slate-600 max-w-md text-sm sm:text-base">
+            Designing, integrating, and customizing digital solutions for your
+            business and operational needs.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Pillar 1 -->
+          <div
+            class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-cyan/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="w-12 h-1.5 rounded-full bg-segra-cyan mb-6"></div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-cyan mb-5 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
+              Software Development
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Software publishing, custom programming, and development of core
+              artificial intelligence components.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div
+            class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-blue/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="w-12 h-1.5 rounded-full bg-segra-blue mb-6"></div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-blue mb-5 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
+              Edge AI & IoT Integration
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Edge AI solutions plus custom consulting and architecture design
+              for Internet of Things systems.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div
+            class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-cyan/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="w-12 h-1.5 rounded-full bg-segra-cyan mb-6"></div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-cyan mb-5 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
+              Business & Operational Solutions
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Modular ERP, video monitoring, CRM, inventory, finance, HRIS, and
+              area security patrol systems.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div
+            class="group bg-[#f4f8ff] rounded-3xl p-7 border border-slate-200/80 hover:border-segra-blue/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            <div class="w-12 h-1.5 rounded-full bg-segra-blue mb-6"></div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-segra-blue mb-5 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-segra-navy mb-3 leading-snug">
+              IT Services & Support
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Comprehensive IT and computer services, including ongoing
+              technical support and hardware maintenance.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 5. Vision & Mission Section -->
-    <section id="vision-mission" class="py-24 bg-slate-50 border-t border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-                <!-- Left: Prominent VISION Card -->
-                <div class="lg:col-span-5 flex">
-                    <div class="w-full bg-gradient-to-br from-segra-navy via-segra-deep to-segra-blue rounded-3xl p-8 sm:p-10 text-white shadow-2xl flex flex-col justify-between relative overflow-hidden">
-                        <div class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-segra-cyan/20 blur-2xl"></div>
-                        <div class="relative z-10">
-                            <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-[0.2em] uppercase text-segra-glow mb-6">
-                                VISION
-                            </span>
-                            <h2 class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight">
-                                To become a technology partner that connects devices, data, and applications into relevant digital solutions for business and operational needs.
-                            </h2>
-                        </div>
-                        <div class="relative z-10 mt-10 pt-6 border-t border-white/15 flex items-center gap-3">
-                            <div class="w-2.5 h-2.5 rounded-full bg-segra-cyan"></div>
-                            <span class="text-xs font-medium tracking-wider uppercase text-slate-300">PT Sinergi Garda Nusantara</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Numbered MISSION List -->
-                <div class="lg:col-span-7 flex flex-col justify-center">
-                    <div class="mb-6">
-                        <span class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase">MISSION</span>
-                        <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-segra-navy">
-                            Our Commitment to Excellence
-                        </h3>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-blue/40 transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-segra-blue text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-blue/25">
-                                1
-                            </div>
-                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1">
-                                Develop modular software that can be tailored to user processes and requirements.
-                            </p>
-                        </div>
-
-                        <div class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-blue/40 transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-segra-blue text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-blue/25">
-                                2
-                            </div>
-                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1">
-                                Integrate Edge AI, video monitoring, IoT, and business applications within an interconnected ecosystem.
-                            </p>
-                        </div>
-
-                        <div class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-cyan/50 transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-segra-cyan text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-cyan/25">
-                                3
-                            </div>
-                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1">
-                                Provide white-label deployment options so partners can deliver solutions under their own brand identity and configurations.
-                            </p>
-                        </div>
-
-                        <div class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-cyan/50 transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-segra-cyan text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-cyan/25">
-                                4
-                            </div>
-                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1">
-                                Support technology adoption through integration services, IT support, and hardware maintenance.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+    <section
+      id="vision-mission"
+      class="py-24 bg-slate-50 border-t border-slate-200/70"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch"
+        >
+          <!-- Left: Prominent VISION Card -->
+          <div class="lg:col-span-5 flex">
+            <div
+              class="w-full bg-gradient-to-br from-segra-navy via-segra-deep to-segra-blue rounded-3xl p-8 sm:p-10 text-white shadow-2xl flex flex-col justify-between relative overflow-hidden"
+            >
+              <div
+                class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-segra-cyan/20 blur-2xl"
+              ></div>
+              <div class="relative z-10">
+                <span
+                  class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-[0.2em] uppercase text-segra-glow mb-6"
+                >
+                  VISION
+                </span>
+                <h2
+                  class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight"
+                >
+                  To become a technology partner that connects devices, data,
+                  and applications into relevant digital solutions for business
+                  and operational needs.
+                </h2>
+              </div>
+              <div
+                class="relative z-10 mt-10 pt-6 border-t border-white/15 flex items-center gap-3"
+              >
+                <div class="w-2.5 h-2.5 rounded-full bg-segra-cyan"></div>
+                <span
+                  class="text-xs font-medium tracking-wider uppercase text-slate-300"
+                  >PT Sinergi Garda Nusantara</span
+                >
+              </div>
             </div>
+          </div>
+
+          <!-- Right: Numbered MISSION List -->
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <div class="mb-6">
+              <span
+                class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase"
+                >MISSION</span
+              >
+              <h3
+                class="mt-1 text-2xl sm:text-3xl font-extrabold text-segra-navy"
+              >
+                Our Commitment to Excellence
+              </h3>
+            </div>
+
+            <div class="space-y-4">
+              <div
+                class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-blue/40 transition-colors"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-segra-blue text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-blue/25"
+                >
+                  1
+                </div>
+                <p
+                  class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1"
+                >
+                  Develop modular software that can be tailored to user
+                  processes and requirements.
+                </p>
+              </div>
+
+              <div
+                class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-blue/40 transition-colors"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-segra-blue text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-blue/25"
+                >
+                  2
+                </div>
+                <p
+                  class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1"
+                >
+                  Integrate Edge AI, video monitoring, IoT, and business
+                  applications within an interconnected ecosystem.
+                </p>
+              </div>
+
+              <div
+                class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-cyan/50 transition-colors"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-segra-cyan text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-cyan/25"
+                >
+                  3
+                </div>
+                <p
+                  class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1"
+                >
+                  Provide white-label deployment options so partners can deliver
+                  solutions under their own brand identity and configurations.
+                </p>
+              </div>
+
+              <div
+                class="flex items-start gap-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-segra-cyan/50 transition-colors"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-segra-cyan text-white font-bold flex items-center justify-center shrink-0 shadow-md shadow-segra-cyan/25"
+                >
+                  4
+                </div>
+                <p
+                  class="text-slate-700 text-sm sm:text-base leading-relaxed pt-1"
+                >
+                  Support technology adoption through integration services, IT
+                  support, and hardware maintenance.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- 6. White-Label Solutions Showcase -->
-    <section id="solutions" class="py-24 bg-segra-navy text-white relative overflow-hidden">
-        <!-- Tech Grid & Glows -->
-        <div class="absolute inset-0 tech-grid opacity-30"></div>
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-segra-blue/20 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-segra-cyan/15 rounded-full blur-3xl"></div>
+    <section
+      id="solutions"
+      class="py-24 bg-segra-navy text-white relative overflow-hidden"
+    >
+      <!-- Tech Grid & Glows -->
+      <div class="absolute inset-0 tech-grid opacity-30"></div>
+      <div
+        class="absolute top-0 left-1/4 w-96 h-96 bg-segra-blue/20 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-0 right-1/4 w-96 h-96 bg-segra-cyan/15 rounded-full blur-3xl"
+      ></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-segra-cyan/15 border border-segra-cyan/30 text-segra-glow text-xs font-bold tracking-[0.2em] uppercase mb-4">
-                    WHITE-LABEL SOLUTIONS
-                </span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-                    Modular Ecosystem Ready to Deploy
-                </h2>
-                <p class="mt-4 text-slate-300 text-base sm:text-lg">
-                    Flexible enterprise platforms ready to be deployed under your own brand identity and operational requirements.
-                </p>
-            </div>
-
-            <!-- Interactive Tab Buttons -->
-            <div class="flex flex-wrap justify-center gap-3 mb-10">
-                <button data-tab="sevatraq" class="solution-tab active px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 bg-gradient-to-r from-segra-blue to-segra-cyan text-white shadow-lg shadow-segra-cyan/25">
-                    sevaTRAQ <span class="font-normal opacity-80 hidden sm:inline">• Edge AI Platform</span>
-                </button>
-                <button data-tab="sevaiscc" class="solution-tab px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
-                    sevaISCC <span class="font-normal opacity-80 hidden sm:inline">• Smart Command Center</span>
-                </button>
-                <button data-tab="sevanexus" class="solution-tab px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
-                    sevaNEXUS <span class="font-normal opacity-80 hidden sm:inline">• Enterprise ERP</span>
-                </button>
-            </div>
-
-            <!-- Active Tab Content Area -->
-            <div class="glass-dark rounded-3xl p-6 sm:p-10 lg:p-12 glow-card mb-14">
-                <!-- Panel 1: sevaTRAQ -->
-                <div id="panel-sevatraq" class="solution-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 text-segra-glow text-xs font-mono uppercase tracking-widest">
-                            Code Name: sevaTRAQ • White-Label Solution
-                        </div>
-                        <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Edge AI Application Engine</h3>
-                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                            An Edge AI application that can be integrated into every SEGRA solution to expand system capabilities based on deployment needs.
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                            <div class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10">
-                                <span class="text-segra-glow">✓</span> Real-time video & sensor analytics
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10">
-                                <span class="text-segra-glow">✓</span> Seamless API integration
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10 sm:col-span-2">
-                                <span class="text-segra-glow">✓</span> Low-latency on-premise/edge processing
-                            </div>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-full max-w-sm bg-segra-navy/80 rounded-2xl p-6 border border-segra-cyan/30 text-center space-y-4">
-                            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-segra-blue to-segra-cyan flex items-center justify-center shadow-[0_0_30px_rgba(0,180,216,0.45)]">
-                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-lg font-bold text-white">Core AI Engine</p>
-                                <p class="text-xs text-slate-400">On-premise & edge computing intelligence</p>
-                            </div>
-                            <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                <div class="h-full w-4/5 bg-gradient-to-r from-segra-blue to-segra-cyan rounded-full"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 2: sevaISCC -->
-                <div id="panel-sevaiscc" class="solution-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 text-segra-glow text-xs font-mono uppercase tracking-widest">
-                            Code Name: sevaISCC • White-Label Solution
-                        </div>
-                        <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Video Monitoring for Smart Command Center</h3>
-                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                            A video monitoring application for Smart Command Centers, integrated with <strong>sevaTRAQ</strong> so Edge AI monitoring and analytics support command center workflows across estates and TOD sites.
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                            <div class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10">
-                                <span class="text-segra-glow">✓</span> Multi-camera unified wall
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10">
-                                <span class="text-segra-glow">✓</span> TOD & estate monitoring
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10 sm:col-span-2">
-                                <span class="text-segra-glow">✓</span> Automated Edge AI alerts & incident response
-                            </div>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-full max-w-sm bg-segra-navy/80 rounded-2xl p-6 border border-segra-cyan/30 space-y-4">
-                            <div class="grid grid-cols-2 gap-2">
-                                <div class="h-16 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-segra-glow font-mono">CAM-01 LIVE</div>
-                                <div class="h-16 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-segra-glow font-mono">CAM-02 LIVE</div>
-                                <div class="h-16 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-emerald-400 font-mono">TOD-WEST OK</div>
-                                <div class="h-16 rounded-lg bg-segra-cyan/20 border border-segra-cyan/40 flex items-center justify-center text-[10px] text-white font-mono">AI ALERT</div>
-                            </div>
-                            <p class="text-center text-xs text-slate-400">Unified Command Center Dashboard</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 3: sevaNEXUS -->
-                <div id="panel-sevanexus" class="solution-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 text-segra-glow text-xs font-mono uppercase tracking-widest">
-                            Code Name: sevaNEXUS • White-Label Solution
-                        </div>
-                        <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Integrated Enterprise ERP Suite</h3>
-                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                            An enterprise ERP solution integrated with <strong>sevaTRAQ</strong>, housing modular applications for customer relationship management (CRM), inventory, finance, HR, and area security patrol.
-                        </p>
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white">CRM & Inventory</span>
-                            <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white">Finance & HRIS</span>
-                            <span class="px-3.5 py-2 rounded-xl bg-segra-cyan/20 border border-segra-cyan/40 text-xs font-semibold text-segra-glow">Security Patrol & Operations Management</span>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-full max-w-sm bg-segra-navy/80 rounded-2xl p-6 border border-segra-cyan/30 space-y-4">
-                            <div class="flex items-center justify-between text-xs text-slate-300 pb-2 border-b border-white/10">
-                                <span>Enterprise Modules</span>
-                                <span class="text-emerald-400">● Active</span>
-                            </div>
-                            <div class="space-y-2.5">
-                                <div class="flex items-center justify-between text-xs bg-white/5 p-2.5 rounded-lg">
-                                    <span>CRM & Inventory</span>
-                                    <span class="text-segra-glow font-mono">Synced</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs bg-white/5 p-2.5 rounded-lg">
-                                    <span>Finance & HRIS</span>
-                                    <span class="text-segra-glow font-mono">Synced</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs bg-white/5 p-2.5 rounded-lg">
-                                    <span>Security Patrol</span>
-                                    <span class="text-segra-glow font-mono">Synced</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Architecture Connection Diagram (SVG + HTML) -->
-            <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8">
-                <p class="text-center text-xs font-bold tracking-[0.2em] text-segra-glow uppercase mb-8">
-                    SEGRA Ecosystem Integration Architecture
-                </p>
-                <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
-                    <!-- Node 1: sevaISCC -->
-                    <div class="w-full md:w-1/3 bg-segra-navy/90 border border-segra-glow/30 rounded-2xl p-5 text-center z-10">
-                        <div class="text-segra-glow text-xs font-mono uppercase mb-1">Command Center</div>
-                        <div class="text-xl font-bold text-white">sevaISCC</div>
-                        <p class="text-xs text-slate-400 mt-1">Video Monitoring & TOD Site</p>
-                    </div>
-
-                    <!-- Animated SVG Connector Left -->
-                    <div class="hidden md:flex items-center justify-center w-24 -mx-4 z-0">
-                        <svg class="w-full h-6" viewBox="0 0 100 20">
-                            <line x1="0" y1="10" x2="100" y2="10" stroke="#38bdf8" stroke-width="2" class="svg-flow-line"/>
-                        </svg>
-                    </div>
-
-                    <!-- Center Core: sevaTRAQ -->
-                    <div class="w-full md:w-1/3 bg-gradient-to-br from-segra-blue to-segra-cyan rounded-2xl p-[2px] shadow-[0_0_30px_rgba(0,180,216,0.4)] z-10">
-                        <div class="bg-segra-navy rounded-2xl p-5 text-center">
-                            <div class="text-segra-cyan text-xs font-mono uppercase mb-1">Core Edge AI Engine</div>
-                            <div class="text-2xl font-extrabold text-white">sevaTRAQ</div>
-                            <p class="text-xs text-slate-300 mt-1">Analytics & IoT Integration</p>
-                        </div>
-                    </div>
-
-                    <!-- Animated SVG Connector Right -->
-                    <div class="hidden md:flex items-center justify-center w-24 -mx-4 z-0">
-                        <svg class="w-full h-6" viewBox="0 0 100 20">
-                            <line x1="0" y1="10" x2="100" y2="10" stroke="#38bdf8" stroke-width="2" class="svg-flow-line"/>
-                        </svg>
-                    </div>
-
-                    <!-- Node 3: sevaNEXUS -->
-                    <div class="w-full md:w-1/3 bg-segra-navy/90 border border-segra-glow/30 rounded-2xl p-5 text-center z-10">
-                        <div class="text-segra-glow text-xs font-mono uppercase mb-1">Enterprise ERP</div>
-                        <div class="text-xl font-bold text-white">sevaNEXUS</div>
-                        <p class="text-xs text-slate-400 mt-1">CRM, Inventory, HRIS, Patrol</p>
-                    </div>
-                </div>
-            </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span
+            class="inline-block px-3.5 py-1 rounded-full bg-segra-cyan/15 border border-segra-cyan/30 text-segra-glow text-xs font-bold tracking-[0.2em] uppercase mb-4"
+          >
+            WHITE-LABEL SOLUTIONS
+          </span>
+          <h2
+            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight"
+          >
+            Modular Ecosystem Ready to Deploy
+          </h2>
+          <p class="mt-4 text-slate-300 text-base sm:text-lg">
+            Flexible enterprise platforms ready to be deployed under your own
+            brand identity and operational requirements.
+          </p>
         </div>
+
+        <!-- Interactive Tab Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+          <button
+            data-tab="sevatraq"
+            class="solution-tab active px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 bg-gradient-to-r from-segra-blue to-segra-cyan text-white shadow-lg shadow-segra-cyan/25"
+          >
+            sevaTRAQ
+            <span class="font-normal opacity-80 hidden sm:inline"
+              >• Edge AI Platform</span
+            >
+          </button>
+          <button
+            data-tab="sevaiscc"
+            class="solution-tab px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
+          >
+            sevaISCC
+            <span class="font-normal opacity-80 hidden sm:inline"
+              >• Smart Command Center</span
+            >
+          </button>
+          <button
+            data-tab="sevanexus"
+            class="solution-tab px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
+          >
+            sevaNEXUS
+            <span class="font-normal opacity-80 hidden sm:inline"
+              >• Enterprise ERP</span
+            >
+          </button>
+        </div>
+
+        <!-- Active Tab Content Area -->
+        <div class="glass-dark rounded-3xl p-6 sm:p-10 lg:p-12 glow-card mb-14">
+          <!-- Panel 1: sevaTRAQ -->
+          <div
+            id="panel-sevatraq"
+            class="solution-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div class="lg:col-span-7 space-y-5">
+              <div
+                class="inline-flex items-center gap-2 text-segra-glow text-xs font-mono uppercase tracking-widest"
+              >
+                Code Name: sevaTRAQ • White-Label Solution
+              </div>
+              <h3 class="text-3xl sm:text-4xl font-extrabold text-white">
+                Edge AI Application Engine
+              </h3>
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                An Edge AI application that can be integrated into every SEGRA
+                solution to expand system capabilities based on deployment
+                needs.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div
+                  class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10"
+                >
+                  <span class="text-segra-glow">✓</span> Real-time video &
+                  sensor analytics
+                </div>
+                <div
+                  class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10"
+                >
+                  <span class="text-segra-glow">✓</span> Seamless API
+                  integration
+                </div>
+                <div
+                  class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10 sm:col-span-2"
+                >
+                  <span class="text-segra-glow">✓</span> Low-latency
+                  on-premise/edge processing
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center">
+              <div
+                class="w-full max-w-sm bg-segra-navy/80 rounded-2xl p-6 border border-segra-cyan/30 text-center space-y-4"
+              >
+                <div
+                  class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-segra-blue to-segra-cyan flex items-center justify-center shadow-[0_0_30px_rgba(0,180,216,0.45)]"
+                >
+                  <svg
+                    class="w-10 h-10 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-lg font-bold text-white">Core AI Engine</p>
+                  <p class="text-xs text-slate-400">
+                    On-premise & edge computing intelligence
+                  </p>
+                </div>
+                <div
+                  class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full w-4/5 bg-gradient-to-r from-segra-blue to-segra-cyan rounded-full"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: sevaISCC -->
+          <div
+            id="panel-sevaiscc"
+            class="solution-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div class="lg:col-span-7 space-y-5">
+              <div
+                class="inline-flex items-center gap-2 text-segra-glow text-xs font-mono uppercase tracking-widest"
+              >
+                Code Name: sevaISCC • White-Label Solution
+              </div>
+              <h3 class="text-3xl sm:text-4xl font-extrabold text-white">
+                Video Monitoring for Smart Command Center
+              </h3>
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                A video monitoring application for Smart Command Centers,
+                integrated with <strong>sevaTRAQ</strong> so Edge AI monitoring
+                and analytics support command center workflows across estates
+                and TOD sites.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div
+                  class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10"
+                >
+                  <span class="text-segra-glow">✓</span> Multi-camera unified
+                  wall
+                </div>
+                <div
+                  class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10"
+                >
+                  <span class="text-segra-glow">✓</span> TOD & estate monitoring
+                </div>
+                <div
+                  class="flex items-center gap-3 text-sm text-slate-200 bg-white/5 rounded-xl p-3 border border-white/10 sm:col-span-2"
+                >
+                  <span class="text-segra-glow">✓</span> Automated Edge AI
+                  alerts & incident response
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center">
+              <div
+                class="w-full max-w-sm bg-segra-navy/80 rounded-2xl p-6 border border-segra-cyan/30 space-y-4"
+              >
+                <div class="grid grid-cols-2 gap-2">
+                  <div
+                    class="h-16 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-segra-glow font-mono"
+                  >
+                    CAM-01 LIVE
+                  </div>
+                  <div
+                    class="h-16 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-segra-glow font-mono"
+                  >
+                    CAM-02 LIVE
+                  </div>
+                  <div
+                    class="h-16 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-[10px] text-emerald-400 font-mono"
+                  >
+                    TOD-WEST OK
+                  </div>
+                  <div
+                    class="h-16 rounded-lg bg-segra-cyan/20 border border-segra-cyan/40 flex items-center justify-center text-[10px] text-white font-mono"
+                  >
+                    AI ALERT
+                  </div>
+                </div>
+                <p class="text-center text-xs text-slate-400">
+                  Unified Command Center Dashboard
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: sevaNEXUS -->
+          <div
+            id="panel-sevanexus"
+            class="solution-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div class="lg:col-span-7 space-y-5">
+              <div
+                class="inline-flex items-center gap-2 text-segra-glow text-xs font-mono uppercase tracking-widest"
+              >
+                Code Name: sevaNEXUS • White-Label Solution
+              </div>
+              <h3 class="text-3xl sm:text-4xl font-extrabold text-white">
+                Integrated Enterprise ERP Suite
+              </h3>
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                An enterprise ERP solution integrated with
+                <strong>sevaTRAQ</strong>, housing modular applications for
+                customer relationship management (CRM), inventory, finance, HR,
+                and area security patrol.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span
+                  class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white"
+                  >CRM & Inventory</span
+                >
+                <span
+                  class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white"
+                  >Finance & HRIS</span
+                >
+                <span
+                  class="px-3.5 py-2 rounded-xl bg-segra-cyan/20 border border-segra-cyan/40 text-xs font-semibold text-segra-glow"
+                  >Security Patrol & Operations Management</span
+                >
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center">
+              <div
+                class="w-full max-w-sm bg-segra-navy/80 rounded-2xl p-6 border border-segra-cyan/30 space-y-4"
+              >
+                <div
+                  class="flex items-center justify-between text-xs text-slate-300 pb-2 border-b border-white/10"
+                >
+                  <span>Enterprise Modules</span>
+                  <span class="text-emerald-400">● Active</span>
+                </div>
+                <div class="space-y-2.5">
+                  <div
+                    class="flex items-center justify-between text-xs bg-white/5 p-2.5 rounded-lg"
+                  >
+                    <span>CRM & Inventory</span>
+                    <span class="text-segra-glow font-mono">Synced</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between text-xs bg-white/5 p-2.5 rounded-lg"
+                  >
+                    <span>Finance & HRIS</span>
+                    <span class="text-segra-glow font-mono">Synced</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between text-xs bg-white/5 p-2.5 rounded-lg"
+                  >
+                    <span>Security Patrol</span>
+                    <span class="text-segra-glow font-mono">Synced</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architecture Connection Diagram (SVG + HTML) -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8">
+          <p
+            class="text-center text-xs font-bold tracking-[0.2em] text-segra-glow uppercase mb-8"
+          >
+            SEGRA Ecosystem Integration Architecture
+          </p>
+          <div
+            class="relative flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto"
+          >
+            <!-- Node 1: sevaISCC -->
+            <div
+              class="w-full md:w-1/3 bg-segra-navy/90 border border-segra-glow/30 rounded-2xl p-5 text-center z-10"
+            >
+              <div class="text-segra-glow text-xs font-mono uppercase mb-1">
+                Command Center
+              </div>
+              <div class="text-xl font-bold text-white">sevaISCC</div>
+              <p class="text-xs text-slate-400 mt-1">
+                Video Monitoring & TOD Site
+              </p>
+            </div>
+
+            <!-- Animated SVG Connector Left -->
+            <div
+              class="hidden md:flex items-center justify-center w-24 -mx-4 z-0"
+            >
+              <svg class="w-full h-6" viewBox="0 0 100 20">
+                <line
+                  x1="0"
+                  y1="10"
+                  x2="100"
+                  y2="10"
+                  stroke="#38bdf8"
+                  stroke-width="2"
+                  class="svg-flow-line"
+                />
+              </svg>
+            </div>
+
+            <!-- Center Core: sevaTRAQ -->
+            <div
+              class="w-full md:w-1/3 bg-gradient-to-br from-segra-blue to-segra-cyan rounded-2xl p-[2px] shadow-[0_0_30px_rgba(0,180,216,0.4)] z-10"
+            >
+              <div class="bg-segra-navy rounded-2xl p-5 text-center">
+                <div class="text-segra-cyan text-xs font-mono uppercase mb-1">
+                  Core Edge AI Engine
+                </div>
+                <div class="text-2xl font-extrabold text-white">sevaTRAQ</div>
+                <p class="text-xs text-slate-300 mt-1">
+                  Analytics & IoT Integration
+                </p>
+              </div>
+            </div>
+
+            <!-- Animated SVG Connector Right -->
+            <div
+              class="hidden md:flex items-center justify-center w-24 -mx-4 z-0"
+            >
+              <svg class="w-full h-6" viewBox="0 0 100 20">
+                <line
+                  x1="0"
+                  y1="10"
+                  x2="100"
+                  y2="10"
+                  stroke="#38bdf8"
+                  stroke-width="2"
+                  class="svg-flow-line"
+                />
+              </svg>
+            </div>
+
+            <!-- Node 3: sevaNEXUS -->
+            <div
+              class="w-full md:w-1/3 bg-segra-navy/90 border border-segra-glow/30 rounded-2xl p-5 text-center z-10"
+            >
+              <div class="text-segra-glow text-xs font-mono uppercase mb-1">
+                Enterprise ERP
+              </div>
+              <div class="text-xl font-bold text-white">sevaNEXUS</div>
+              <p class="text-xs text-slate-400 mt-1">
+                CRM, Inventory, HRIS, Patrol
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 7. Leadership Section -->
     <section id="leadership" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase">LEADERSHIP</span>
-                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-segra-navy tracking-tight">
-                    Leadership Team
-                </h2>
-                <p class="mt-3 text-slate-600 text-sm sm:text-base">
-                    A synergy of software engineering, infrastructure operations, and strategic business leadership.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Member 1 -->
-                <div class="group bg-[#f8fbff] rounded-3xl p-8 border border-slate-200/80 text-center hover:shadow-xl hover:border-segra-cyan/50 transition-all duration-300">
-                    <div class="relative w-32 h-32 mx-auto mb-6">
-                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan opacity-20 group-hover:opacity-40 blur-md transition-opacity"></div>
-                        <img src="https://placehold.co/256x256/0a1f44/38bdf8?text=RF" alt="Rizky F. Pribadi" onerror="this.src='https://placehold.co/256x256/06142e/ffffff?text=RF'" class="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg">
-                    </div>
-                    <h3 class="text-xl font-bold text-segra-navy">Rizky F. Pribadi</h3>
-                    <div class="mt-2 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm font-medium text-segra-blue">
-                        <span>President Director</span>
-                        <span class="hidden sm:inline text-slate-300">|</span>
-                        <span class="text-slate-600">Lead Developer</span>
-                    </div>
-                </div>
-
-                <!-- Member 2 -->
-                <div class="group bg-[#f8fbff] rounded-3xl p-8 border border-slate-200/80 text-center hover:shadow-xl hover:border-segra-cyan/50 transition-all duration-300">
-                    <div class="relative w-32 h-32 mx-auto mb-6">
-                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan opacity-20 group-hover:opacity-40 blur-md transition-opacity"></div>
-                        <img src="https://placehold.co/256x256/0a1f44/38bdf8?text=II" alt="Ihsan Ilmuddin" onerror="this.src='https://placehold.co/256x256/06142e/ffffff?text=II'" class="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg">
-                    </div>
-                    <h3 class="text-xl font-bold text-segra-navy">Ihsan Ilmuddin</h3>
-                    <div class="mt-2 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm font-medium text-segra-blue">
-                        <span>Operations Director</span>
-                        <span class="hidden sm:inline text-slate-300">|</span>
-                        <span class="text-slate-600">Lead Infrastructure</span>
-                    </div>
-                </div>
-
-                <!-- Member 3 -->
-                <div class="group bg-[#f8fbff] rounded-3xl p-8 border border-slate-200/80 text-center hover:shadow-xl hover:border-segra-cyan/50 transition-all duration-300">
-                    <div class="relative w-32 h-32 mx-auto mb-6">
-                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan opacity-20 group-hover:opacity-40 blur-md transition-opacity"></div>
-                        <img src="https://placehold.co/256x256/0a1f44/38bdf8?text=RH" alt="Rahadian" onerror="this.src='https://placehold.co/256x256/06142e/ffffff?text=RH'" class="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg">
-                    </div>
-                    <h3 class="text-xl font-bold text-segra-navy">Rahadian</h3>
-                    <div class="mt-2 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm font-medium text-segra-blue">
-                        <span>Business Director</span>
-                        <span class="hidden sm:inline text-slate-300">|</span>
-                        <span class="text-slate-600">Lead Marketing</span>
-                    </div>
-                </div>
-            </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span
+            class="text-xs font-bold tracking-[0.2em] text-segra-blue uppercase"
+            >LEADERSHIP</span
+          >
+          <h2
+            class="mt-2 text-3xl sm:text-4xl font-extrabold text-segra-navy tracking-tight"
+          >
+            Leadership Team
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base">
+            A synergy of software engineering, infrastructure operations, and
+            strategic business leadership.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Member 1 -->
+          <div
+            class="group bg-[#f8fbff] rounded-3xl p-8 border border-slate-200/80 text-center hover:shadow-xl hover:border-segra-cyan/50 transition-all duration-300"
+          >
+            <div class="relative w-32 h-32 mx-auto mb-6">
+              <div
+                class="absolute inset-0 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan opacity-20 group-hover:opacity-40 blur-md transition-opacity"
+              ></div>
+              <img
+                src="assets/images/rizky.png"
+                alt="Rizky F. Pribadi"
+                onerror="
+                  this.src =
+                    'https://placehold.co/256x256/06142e/ffffff?text=RF'
+                "
+                class="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-segra-navy">Rizky F. Pribadi</h3>
+            <div
+              class="mt-2 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm font-medium text-segra-blue"
+            >
+              <span>President Director</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="text-slate-600">Lead Developer</span>
+            </div>
+          </div>
+
+          <!-- Member 2 -->
+          <div
+            class="group bg-[#f8fbff] rounded-3xl p-8 border border-slate-200/80 text-center hover:shadow-xl hover:border-segra-cyan/50 transition-all duration-300"
+          >
+            <div class="relative w-32 h-32 mx-auto mb-6">
+              <div
+                class="absolute inset-0 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan opacity-20 group-hover:opacity-40 blur-md transition-opacity"
+              ></div>
+              <img
+                src="assets/images/ihsan.png"
+                alt="Ihsan Ilmuddin"
+                onerror="
+                  this.src =
+                    'https://placehold.co/256x256/06142e/ffffff?text=II'
+                "
+                class="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-segra-navy">Ihsan Ilmuddin</h3>
+            <div
+              class="mt-2 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm font-medium text-segra-blue"
+            >
+              <span>Operations Director</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="text-slate-600">Lead Infrastructure</span>
+            </div>
+          </div>
+
+          <!-- Member 3 -->
+          <div
+            class="group bg-[#f8fbff] rounded-3xl p-8 border border-slate-200/80 text-center hover:shadow-xl hover:border-segra-cyan/50 transition-all duration-300"
+          >
+            <div class="relative w-32 h-32 mx-auto mb-6">
+              <div
+                class="absolute inset-0 rounded-full bg-gradient-to-tr from-segra-blue to-segra-cyan opacity-20 group-hover:opacity-40 blur-md transition-opacity"
+              ></div>
+              <img
+                src="assets/images/rahadian.png"
+                alt="Rahadian"
+                onerror="
+                  this.src =
+                    'https://placehold.co/256x256/06142e/ffffff?text=RH'
+                "
+                class="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-segra-navy">Rahadian</h3>
+            <div
+              class="mt-2 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-sm font-medium text-segra-blue"
+            >
+              <span>Business Director</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="text-slate-600">Lead Marketing</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 8. Contact & Footer (CTA Section) -->
-    <section id="contact" class="py-24 bg-gradient-to-b from-slate-50 to-white border-t border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-segra-navy rounded-[2.5rem] overflow-hidden shadow-2xl border border-segra-glow/20">
-                <div class="grid grid-cols-1 lg:grid-cols-12">
-                    <!-- Left Info -->
-                    <div class="lg:col-span-5 p-8 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-br from-segra-navy via-segra-deep to-[#0c2b5e]">
-                        <div class="space-y-6">
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-segra-cyan/20 border border-segra-cyan/30 text-segra-glow text-xs font-bold tracking-widest uppercase">
-                                CONTACT
-                            </span>
-                            <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-                                Thank You
-                            </h2>
-                            <p class="text-slate-200 text-base sm:text-lg font-medium leading-relaxed">
-                                Let's discuss Edge AI solutions for your enterprise...
-                            </p>
-                        </div>
+    <section
+      id="contact"
+      class="py-24 bg-gradient-to-b from-slate-50 to-white border-t border-slate-200/80"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="bg-segra-navy rounded-[2.5rem] overflow-hidden shadow-2xl border border-segra-glow/20"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Info -->
+            <div
+              class="lg:col-span-5 p-8 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-br from-segra-navy via-segra-deep to-[#0c2b5e]"
+            >
+              <div class="space-y-6">
+                <span
+                  class="inline-block px-3.5 py-1 rounded-full bg-segra-cyan/20 border border-segra-cyan/30 text-segra-glow text-xs font-bold tracking-widest uppercase"
+                >
+                  CONTACT
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                  Thank You
+                </h2>
+                <p
+                  class="text-slate-200 text-base sm:text-lg font-medium leading-relaxed"
+                >
+                  Let's discuss Edge AI solutions for your enterprise...
+                </p>
+              </div>
 
-                        <div class="mt-10 space-y-5">
-                            <div class="flex items-center gap-4">
-                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-segra-glow">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-400">Website</p>
-                                    <a href="https://segra.id" target="_blank" class="text-base font-semibold text-white hover:text-segra-glow transition-colors">segra.id</a>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-4">
-                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-segra-glow">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-400">Email</p>
-                                    <a href="mailto:office@segra.id" class="text-base font-semibold text-white hover:text-segra-glow transition-colors">office@segra.id</a>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-4">
-                                <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-segra-glow">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-slate-400">Location</p>
-                                    <p class="text-base font-semibold text-white">South Jakarta, Indonesia</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Form -->
-                    <div class="lg:col-span-7 p-8 sm:p-12 bg-white">
-                        <form id="contact-form" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Full Name</label>
-                                    <input type="text" id="full-name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all">
-                                </div>
-                                <div>
-                                    <label for="company" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Company / Organization</label>
-                                    <input type="text" id="company" required placeholder="PT Enterprise Nusantara" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Work Email</label>
-                                    <input type="email" id="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all">
-                                </div>
-                                <div>
-                                    <label for="solution-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Solution of Interest</label>
-                                    <select id="solution-select" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm bg-white transition-all">
-                                        <option value="sevaTRAQ">sevaTRAQ — Edge AI Platform</option>
-                                        <option value="sevaISCC">sevaISCC — Smart Command Center</option>
-                                        <option value="sevaNEXUS">sevaNEXUS — Enterprise ERP</option>
-                                        <option value="Custom">Custom Software & IoT</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Message</label>
-                                <textarea id="message" rows="4" required placeholder="Tell us briefly about your technology requirements or project goals..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all resize-none"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-segra-blue to-segra-cyan rounded-xl shadow-lg shadow-segra-blue/25 hover:shadow-segra-cyan/40 hover:-translate-y-0.5 transition-all duration-300">
-                                Send Inquiry
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                            </button>
-                        </form>
-                    </div>
+              <div class="mt-10 space-y-5">
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-segra-glow"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Website</p>
+                    <a
+                      href="https://segra.id"
+                      target="_blank"
+                      class="text-base font-semibold text-white hover:text-segra-glow transition-colors"
+                      >segra.id</a
+                    >
+                  </div>
                 </div>
+
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-segra-glow"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Email</p>
+                    <a
+                      href="mailto:office@segra.id"
+                      class="text-base font-semibold text-white hover:text-segra-glow transition-colors"
+                      >office@segra.id</a
+                    >
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-segra-glow"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Location</p>
+                    <p class="text-base font-semibold text-white">
+                      South Jakarta, Indonesia
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <!-- Right Form -->
+            <div class="lg:col-span-7 p-8 sm:p-12 bg-white">
+              <form id="contact-form" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      for="full-name"
+                      class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+                      >Full Name</label
+                    >
+                    <input
+                      type="text"
+                      id="full-name"
+                      required
+                      placeholder="John Doe"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="company"
+                      class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+                      >Company / Organization</label
+                    >
+                    <input
+                      type="text"
+                      id="company"
+                      required
+                      placeholder="PT Enterprise Nusantara"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      for="email"
+                      class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+                      >Work Email</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      required
+                      placeholder="name@company.com"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="solution-select"
+                      class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+                      >Solution of Interest</label
+                    >
+                    <select
+                      id="solution-select"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm bg-white transition-all"
+                    >
+                      <option value="sevaTRAQ">
+                        sevaTRAQ — Edge AI Platform
+                      </option>
+                      <option value="sevaISCC">
+                        sevaISCC — Smart Command Center
+                      </option>
+                      <option value="sevaNEXUS">
+                        sevaNEXUS — Enterprise ERP
+                      </option>
+                      <option value="Custom">Custom Software & IoT</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="message"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+                    >Message</label
+                  >
+                  <textarea
+                    id="message"
+                    rows="4"
+                    required
+                    placeholder="Tell us briefly about your technology requirements or project goals..."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-segra-blue focus:ring-2 focus:ring-segra-blue/20 outline-none text-sm transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-segra-blue to-segra-cyan rounded-xl shadow-lg shadow-segra-blue/25 hover:shadow-segra-cyan/40 hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  Send Inquiry
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                    />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-xs text-slate-500 text-center sm:text-left">
-                &copy; 2026 PT Sinergi Garda Nusantara (SEGRA). All rights reserved.
-            </p>
-            <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
-                <a href="https://segra.id" target="_blank" class="hover:text-segra-blue transition-colors">segra.id</a>
-                <span class="text-slate-300">|</span>
-                <a href="mailto:office@segra.id" class="hover:text-segra-blue transition-colors">office@segra.id</a>
-            </div>
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <p class="text-xs text-slate-500 text-center sm:text-left">
+          &copy; 2026 PT Sinergi Garda Nusantara (SEGRA). All rights reserved.
+        </p>
+        <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+          <a
+            href="https://segra.id"
+            target="_blank"
+            class="hover:text-segra-blue transition-colors"
+            >segra.id</a
+          >
+          <span class="text-slate-300">|</span>
+          <a
+            href="mailto:office@segra.id"
+            class="hover:text-segra-blue transition-colors"
+            >office@segra.id</a
+          >
         </div>
+      </div>
     </footer>
 
     <!-- Toast Notification (No alert() used) -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-        <div class="flex items-center gap-3 bg-segra-navy text-white px-5 py-4 rounded-2xl shadow-2xl border border-segra-cyan/40">
-            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            </div>
-            <div>
-                <p class="text-sm font-bold">Thank you!</p>
-                <p class="text-xs text-slate-300">Your inquiry has been received. Our team will reach out shortly.</p>
-            </div>
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0"
+    >
+      <div
+        class="flex items-center gap-3 bg-segra-navy text-white px-5 py-4 rounded-2xl shadow-2xl border border-segra-cyan/40"
+      >
+        <div
+          class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
         </div>
+        <div>
+          <p class="text-sm font-bold">Thank you!</p>
+          <p class="text-xs text-slate-300">
+            Your inquiry has been received. Our team will reach out shortly.
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- Interactive JavaScript -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Mobile Menu Toggle
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-
-            // Solution Tabs Logic
-            const tabs = document.querySelectorAll('.solution-tab');
-            const panels = document.querySelectorAll('.solution-panel');
-
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const target = tab.getAttribute('data-tab');
-
-                    // Reset all tabs
-                    tabs.forEach(t => {
-                        t.classList.remove('active', 'bg-gradient-to-r', 'from-segra-blue', 'to-segra-cyan', 'text-white', 'shadow-lg', 'shadow-segra-cyan/25');
-                        t.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
-                    });
-
-                    // Activate clicked tab
-                    tab.classList.add('active', 'bg-gradient-to-r', 'from-segra-blue', 'to-segra-cyan', 'text-white', 'shadow-lg', 'shadow-segra-cyan/25');
-                    tab.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
-
-                    // Show corresponding panel
-                    panels.forEach(panel => {
-                        if (panel.id === `panel-${target}`) {
-                            panel.classList.remove('hidden');
-                        } else {
-                            panel.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-
-            // Contact Form Submission & Toast
-            const form = document.getElementById('contact-form');
-            const toast = document.getElementById('toast');
-
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                form.reset();
-
-                // Show toast
-                toast.classList.remove('hidden');
-                requestAnimationFrame(() => {
-                    toast.classList.remove('translate-y-4', 'opacity-0');
-                    toast.classList.add('translate-y-0', 'opacity-100');
-                });
-
-                // Hide after 4 seconds
-                setTimeout(() => {
-                    toast.classList.remove('translate-y-0', 'opacity-100');
-                    toast.classList.add('translate-y-4', 'opacity-0');
-                    setTimeout(() => toast.classList.add('hidden'), 300);
-                }, 4000);
-            });
+      document.addEventListener("DOMContentLoaded", () => {
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
         });
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+          });
+        });
+
+        // Solution Tabs Logic
+        const tabs = document.querySelectorAll(".solution-tab");
+        const panels = document.querySelectorAll(".solution-panel");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.getAttribute("data-tab");
+
+            // Reset all tabs
+            tabs.forEach((t) => {
+              t.classList.remove(
+                "active",
+                "bg-gradient-to-r",
+                "from-segra-blue",
+                "to-segra-cyan",
+                "text-white",
+                "shadow-lg",
+                "shadow-segra-cyan/25",
+              );
+              t.classList.add(
+                "bg-white/5",
+                "text-slate-300",
+                "border",
+                "border-white/10",
+              );
+            });
+
+            // Activate clicked tab
+            tab.classList.add(
+              "active",
+              "bg-gradient-to-r",
+              "from-segra-blue",
+              "to-segra-cyan",
+              "text-white",
+              "shadow-lg",
+              "shadow-segra-cyan/25",
+            );
+            tab.classList.remove(
+              "bg-white/5",
+              "text-slate-300",
+              "border",
+              "border-white/10",
+            );
+
+            // Show corresponding panel
+            panels.forEach((panel) => {
+              if (panel.id === `panel-${target}`) {
+                panel.classList.remove("hidden");
+              } else {
+                panel.classList.add("hidden");
+              }
+            });
+          });
+        });
+
+        // Contact Form Submission & Toast
+        const form = document.getElementById("contact-form");
+        const toast = document.getElementById("toast");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          form.reset();
+
+          // Show toast
+          toast.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            toast.classList.remove("translate-y-4", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+          });
+
+          // Hide after 4 seconds
+          setTimeout(() => {
+            toast.classList.remove("translate-y-0", "opacity-100");
+            toast.classList.add("translate-y-4", "opacity-0");
+            setTimeout(() => toast.classList.add("hidden"), 300);
+          }, 4000);
+        });
+      });
     </script>
-</body>
+  </body>
 </html>
