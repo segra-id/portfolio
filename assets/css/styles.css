@@ -410,4 +410,6 @@ body {
 :root[data-theme="light"] #solutions .solution-tab:not(.active):hover {
     background-color: #eff6ff;
     color: #1d4ed8;
-}
+}.brand-logo-dark { display: none; }
+:root[data-theme="dark"] .brand-logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo-dark { display: block; }
